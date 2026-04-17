@@ -35,4 +35,4 @@ docs/example_demos/*-checkpoint*
 .coverage
 /*.png
 
-
+.DS_Store

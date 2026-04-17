@@ -1808,7 +1808,7 @@ def _get_dVdI_uncertainty(didv_result, f):
     """
     Returns the uncertainty in the dVdI evaluated at a frequency f.
     """
-    dVdI_gradiant = np.zeros(6, dtype = 'cfloat')
+    dVdI_gradiant = np.zeros(6, dtype = 'complex128')
     
     dVdI_gradiant[0] = _ddA_dVdI(didv_result, f)
     dVdI_gradiant[1] = _ddB_dVdI(didv_result, f)

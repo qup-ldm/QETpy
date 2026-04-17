@@ -723,7 +723,7 @@ class _BaseDIDV(object):
         # get the frequencies for a DFT,
         # based on the sample rate of the data
         dx = x[1]-x[0]
-        fs = 1/dx
+        fs = np.round(1/dx)
       
         # FFT of the trace
         freq, st = fft(trace, fs)
@@ -733,9 +733,11 @@ class _BaseDIDV(object):
 
         # even frequencies are zero unless the duty cycle is not 0.5
         if (dutycycle==0.5):
-            # due to float precision, np.mod will have errors on the order of
-            # 1e-10 for large numbers, thus we set a bound on the error (1e-8)
-            oddinds = ((np.abs(np.mod(np.absolute(freq/sgfreq), 2)-1))<1e-8)
+            # use np.rint to find the nearest integer multiple of sgfreq, then
+            # select odd multiples within a relative tolerance of 1e-3
+            ratio = np.abs(freq / sgfreq)
+            nearest_int = np.rint(ratio)
+            oddinds = (nearest_int.astype(int) % 2 == 1) & (np.abs(ratio - nearest_int) < 1e-3)
             sf[oddinds] = 1.0j/(
                 pi*freq[oddinds]/sgfreq
             )*sgamp*rsh*tracelength
